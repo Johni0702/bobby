@@ -6,12 +6,12 @@
   "plugin": "de.johni0702.minecraft.bobby.MixinConfigPlugin",
   "client": [
     "FogRendererMixin",
-    "BiomeManagerAccessor",
     "LightEngineMixin",
     "ClientChunkCacheMixin",
     "ClientPacketListenerMixin",
     "ClientInformationMixin",
     "ClientLevelAccessor",
+    "DebugEntryChunkSectionStatusMixin",
     "OptionsMixin",
     "GameRendererMixin",
     "IntegratedServerMixin",

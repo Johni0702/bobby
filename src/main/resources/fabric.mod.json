@@ -36,7 +36,7 @@
 
   "depends": {
     "fabricloader": ">=0.18.4",
-    "minecraft": "~26.3"
+    "minecraft": "~26.4"
   },
   "suggests": {
     "cloth-config2": "^${clothConfigVersion}",

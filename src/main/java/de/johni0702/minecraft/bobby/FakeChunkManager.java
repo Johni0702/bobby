@@ -4,7 +4,6 @@ import de.johni0702.minecraft.bobby.ext.LightEngineExt;
 import de.johni0702.minecraft.bobby.ext.ClientChunkCacheExt;
 import de.johni0702.minecraft.bobby.ext.ClientPacketListenerExt;
 import de.johni0702.minecraft.bobby.ext.LevelLightEngineExt;
-import de.johni0702.minecraft.bobby.mixin.BiomeManagerAccessor;
 import de.johni0702.minecraft.bobby.mixin.ClientLevelAccessor;
 import de.johni0702.minecraft.bobby.util.FileSystemUtils;
 import io.netty.util.concurrent.DefaultThreadFactory;
@@ -102,7 +101,6 @@ public class FakeChunkManager {
         if (serverName.isEmpty()) {
             serverName = "<empty>";
         }
-        long seedHash = ((BiomeManagerAccessor) world.getBiomeManager()).getBiomeZoomSeed();
         ResourceKey<Level> worldKey = world.dimension();
         Identifier worldId = worldKey.identifier();
         Path storagePath = client.gameDirectory
@@ -113,7 +111,7 @@ public class FakeChunkManager {
         } else {
             storagePath = FileSystemUtils.resolveSafeDirectoryName(storagePath, serverName);
         }
-        storagePath = storagePath.resolve(seedHash + "");
+        storagePath = storagePath.resolve("0"); // used to be seed hash, but that's no longer sent to the client
         storagePath = FileSystemUtils.resolveChild(storagePath, worldId.getNamespace());
         storagePath = FileSystemUtils.resolveChild(storagePath, worldId.getPath());
 

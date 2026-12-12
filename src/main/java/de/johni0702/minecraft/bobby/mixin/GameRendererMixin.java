@@ -63,13 +63,13 @@ public abstract class GameRendererMixin implements GameRendererExt {
         return skyFogRenderer;
     }
 
-    @WrapOperation(method = "extractCamera", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/fog/FogRenderer;setupFog(Lnet/minecraft/client/Camera;ILnet/minecraft/client/DeltaTracker;FLnet/minecraft/client/multiplayer/ClientLevel;)Lnet/minecraft/client/renderer/fog/FogData;"))
-    private FogData updateSkyFogRenderer(FogRenderer instance, Camera camera, int viewDistance, DeltaTracker tickCounter, float skyDarkness, ClientLevel world, Operation<FogData> operation) {
+    @WrapOperation(method = "extractCamera", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/fog/FogRenderer;setupFog(Lnet/minecraft/client/Camera;ILnet/minecraft/client/DeltaTracker;FLnet/minecraft/client/multiplayer/ClientLevel;Z)Lnet/minecraft/client/renderer/fog/FogData;"))
+    private FogData updateSkyFogRenderer(FogRenderer instance, Camera camera, int viewDistance, DeltaTracker tickCounter, float skyDarkness, ClientLevel world, boolean shouldCreateBossFog, Operation<FogData> operation) {
         if (viewDistance >= 32) {
             // FIXME should be passed via CameraRenderState
-            skyFogRenderer.updateBuffer(skyFogRenderer.setupFog(camera, 32, tickCounter, skyDarkness, world));
+            skyFogRenderer.updateBuffer(skyFogRenderer.setupFog(camera, 32, tickCounter, skyDarkness, world, shouldCreateBossFog));
         }
-        return operation.call(instance, camera, viewDistance, tickCounter, skyDarkness, world);
+        return operation.call(instance, camera, viewDistance, tickCounter, skyDarkness, world, shouldCreateBossFog);
     }
 
     @Inject(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/fog/FogRenderer;endFrame()V"))
