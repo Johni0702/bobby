@@ -1,5 +1,5 @@
 plugins {
-	id("net.fabricmc.fabric-loom") version "1.15.5"
+	id("net.fabricmc.fabric-loom") version "1.19.7"
 	id("maven-publish")
 	id("com.github.breadmoirai.github-release") version "2.2.12"
 	id("me.modmuss50.mod-publish-plugin") version "2.2.1"
