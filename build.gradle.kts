@@ -67,8 +67,7 @@ tasks.withType<JavaCompile> {
 }
 
 tasks.withType<AbstractArchiveTask> {
-	val archivesBaseName: String by project
-	archiveBaseName.set(archivesBaseName)
+	archiveBaseName.set(project.property("archivesBaseName") as String)
 }
 
 tasks.jar {
@@ -152,7 +151,7 @@ modrinth {
 	}
 }
 
-val publishAll by tasks.registering {
+tasks.register("publishAll") {
 	dependsOn(tasks.publishMods)
 	dependsOn(tasks.githubRelease)
 	dependsOn(tasks.modrinth)
