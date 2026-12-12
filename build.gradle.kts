@@ -7,13 +7,10 @@ plugins {
 	id("elect86.gik") version "0.0.4"
 }
 
-val modVersion: String by project
-val mavenGroup: String by project
-group = mavenGroup
+val modVersion = project.property("modVersion") as String
+group = project.property("mavenGroup") as String
 
-val minecraftVersion: String by project
-val clothConfigVersion: String by project
-val modMenuVersion: String by project
+val minecraftVersion = libs.versions.minecraft.get()
 
 version = "$modVersion+mc$minecraftVersion"
 
@@ -28,40 +25,34 @@ sourceSets {
 }
 
 dependencies {
-	val loaderVersion: String by project
-	val fabricApiVersion: String by project
-	val configurateVersion: String by project
-	val geantyrefVersion: String by project
-	val hoconVersion: String by project
-	val sodium06Version: String by project
-	val starlightVersion: String by project
-	val confabricateVersion: String by project
-	minecraft("com.mojang:minecraft:${minecraftVersion}")
-	implementation("net.fabricmc:fabric-loader:${loaderVersion}")
+	minecraft(libs.minecraft)
+	implementation(libs.fabric.loader)
 
-	implementation(include(fabricApi.module("fabric-api-base", fabricApiVersion))!!)
-	implementation(include(fabricApi.module("fabric-command-api-v2", fabricApiVersion))!!)
+	implementation(include(fabricApi.module("fabric-api-base", libs.versions.fabricApi.get()))!!)
+	implementation(include(fabricApi.module("fabric-command-api-v2", libs.versions.fabricApi.get()))!!)
 
 	// we don't need the full thing but our deps pull in an outdated one
-	implementation("net.fabricmc.fabric-api:fabric-api:$fabricApiVersion")
+	implementation(libs.fabricApi)
 
-	implementation(include("org.spongepowered:configurate-core:$configurateVersion")!!)
-	implementation(include("org.spongepowered:configurate-hocon:$configurateVersion")!!)
-	include("io.leangen.geantyref:geantyref:$geantyrefVersion")
-	include("com.typesafe:config:$hoconVersion")
+	implementation(libs.configurate.core)
+	include(libs.configurate.core)
+	implementation(libs.configurate.hocon)
+	include(libs.configurate.hocon)
+	include(libs.geantyref)
+	include(libs.hocon)
 
-	"sodium06CompileOnly"("maven.modrinth:sodium:$sodium06Version")
-	compileOnly("maven.modrinth:starlight:$starlightVersion")
-	compileOnly("ca.stellardrift:confabricate:$confabricateVersion")
-	implementation("me.shedaniel.cloth:cloth-config-fabric:$clothConfigVersion")
-	implementation("com.terraformersmc:modmenu:$modMenuVersion")
+	"sodium06CompileOnly"(libs.sodium)
+	compileOnly(libs.starlight)
+	compileOnly(libs.confabricate)
+	implementation(libs.clothConfig)
+	implementation(libs.modMenu)
 }
 
 tasks.processResources {
 	val expansions = mutableMapOf(
 		"version" to project.version,
-		"clothConfigVersion" to clothConfigVersion,
-		"modMenuVersion" to modMenuVersion
+		"clothConfigVersion" to libs.versions.clothConfig.get(),
+		"modMenuVersion" to libs.versions.modMenu.get(),
 	)
 	inputs.property("expansions", expansions)
 	filesMatching("fabric.mod.json") {
