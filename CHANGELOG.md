@@ -1,4 +1,5 @@
 ### 5.2.17-SNAPSHOT
+- Fix chunks disappearing after the player on Minecraft 26.3 without Sodium (#470)
 
 ### 5.2.16
 - Update to Minecraft 26.3

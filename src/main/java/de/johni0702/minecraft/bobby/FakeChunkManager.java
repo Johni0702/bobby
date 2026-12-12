@@ -395,6 +395,9 @@ public class FakeChunkManager {
             if (chunkSection.hasOnlyAir()) {
                 addedEmptySections.add(sectionPos);
                 removedEmptySections.remove(sectionPos);
+            } else {
+                removedEmptySections.add(sectionPos);
+                addedEmptySections.remove(sectionPos);
             }
         }
     }
