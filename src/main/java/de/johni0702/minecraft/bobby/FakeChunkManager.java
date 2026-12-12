@@ -477,7 +477,7 @@ public class FakeChunkManager {
 
     public Supplier<LevelChunk> save(LevelChunk chunk) {
         Pair<LevelChunk, Supplier<LevelChunk>> copy = ChunkSerializer.shallowCopy(chunk);
-        fingerprint(copy.getLeft());
+        fingerprint(copy.getLeft(), false);
         LevelLightEngine lightingProvider = chunk.getLevel().getLightEngine();
         FakeChunkStorage storage = worlds != null ? worlds.getCurrentStorage() : this.storage;
         saveExecutor.execute(() -> {
@@ -488,7 +488,7 @@ public class FakeChunkManager {
         return copy.getRight();
     }
 
-    public void fingerprint(LevelChunk chunk) {
+    public void fingerprint(LevelChunk chunk, boolean chunkMayStillBeModified) {
         if (worlds == null) {
             return;
         }
@@ -498,6 +498,15 @@ public class FakeChunkManager {
         FingerprintJob job = fingerprintJobs.get(chunkCoord);
         if (job != null) {
             job.cancelled = true;
+        }
+
+        if (chunkMayStillBeModified) {
+            LevelChunkSection[] orgSections = chunk.getSections();
+            LevelChunkSection[] copiedSections = new LevelChunkSection[orgSections.length];
+            for (int i = 0; i < orgSections.length; i++) {
+                copiedSections[i] = orgSections[i].copy();
+            }
+            chunk = new FakeChunk(chunk.getLevel(), chunk.getPos(), copiedSections);
         }
 
         job = new FingerprintJob(chunk);

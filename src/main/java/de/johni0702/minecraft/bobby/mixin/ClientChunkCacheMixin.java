@@ -104,7 +104,7 @@ public abstract class ClientChunkCacheMixin implements ClientChunkCacheExt {
         if (chunk == null) {
             return; // can happen when server sends out-of-bounds chunk
         }
-        bobbyChunkManager.fingerprint(chunk);
+        bobbyChunkManager.fingerprint(chunk, true);
     }
 
     @Unique
