@@ -1,4 +1,4 @@
-### 5.2.17-SNAPSHOT
+### 5.2.17
 - Fix chunks disappearing after the player on Minecraft 26.3 without Sodium (#470)
 - Fix sky not rendering properly with Sodium Extra's Fog Distance setting (#472)
 - Fix crash due to non-threadsafe access to `PalattedContainer` in `ChunkSerializer.fingerprint` (#469)
