@@ -1016,11 +1016,15 @@ public class Worlds implements AutoCloseable {
                 LOGGER.error("Failed to list files in " + directory, e);
             }
 
+            List<World> emptyWorlds = new ArrayList<>();
             for (World world : outdatedWorlds) {
                 Path worldDirectory = world.directory();
                 try {
                     for (RegionPos region : FakeChunkStorage.getRegions(worldDirectory)) {
                         world.knownRegions.add(region.toLong());
+                    }
+                    if (world.knownRegions.isEmpty()) {
+                        emptyWorlds.add(world);
                     }
                 } catch (IOException e) {
                     LOGGER.error("Failed to list files in " + worldDirectory, e);
@@ -1028,6 +1032,15 @@ public class Worlds implements AutoCloseable {
             }
 
             nextWorldId = outdatedWorlds.stream().mapToInt(it -> it.id).max().orElse(0) + 1;
+
+            // Worlds without any region files have nothing to upgrade, so don't ask for `/bobby upgrade` because of them.
+            // This happens when a dimension never receives chunks, e.g. Hypixel's `dimension_switch`, so its
+            // worlds.meta is never written. They're merged into the current world below, like other empty worlds.
+            for (World world : emptyWorlds) {
+                world.version = CURRENT_SAVE_VERSION;
+                outdatedWorlds.remove(world);
+                worlds.put(world.id, world);
+            }
         } else {
             for (Tag worldNbtElement : root.getListOrEmpty("worlds")) {
                 CompoundTag worldNbt = (CompoundTag) worldNbtElement;
