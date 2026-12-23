@@ -1,3 +1,6 @@
+### 5.2.19-SNAPSHOT
+- Update to Minecraft 26.4.1
+
 ### 5.2.18
 - Update to Minecraft 26.4
 
